@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kejohanan Balapan dan Padang SK Sungai Abong</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app">
+        <!-- Header -->
+        <header id="main-header">
+            <div class="header-logos">
+                <div class="logo-box">
+                    <img src="https://i.postimg.cc/3RF9M05N/Logo-SKSA.png" alt="Logo SKSA" class="logo-img cursor-pointer" onclick="goHome()" referrerPolicy="no-referrer">
+                    <img src="https://i.postimg.cc/BvxBDPvw/Logo-Unit-Koku.png" alt="Logo Unit Koku" class="logo-img" referrerPolicy="no-referrer">
+                </div>
+                <div class="header-text">
+                    <h1 class="gundam-text">KEJOHANAN OLAHRAGA</h1>
+                    <h1 class="gundam-text">SEKOLAH KEBANGSAAN SUNGAI ABONG</h1>
+                    <h1 class="gundam-text">2026</h1>
+                </div>
+            </div>
+            <div class="header-actions">
+                <span id="user-info" class="hidden"></span>
+                <button id="btn-logout" class="btn btn-danger hidden">Log Keluar</button>
+            </div>
+        </header>
+
+        <!-- Navigation (Public) -->
+        <nav id="nav-public">
+            <button class="nav-btn active" data-target="sec-home">Home</button>
+            <button class="nav-btn" data-target="sec-keputusan-public">Keputusan</button>
+            <button class="nav-btn" data-target="sec-senarai-acara-public">Senarai Acara & Peserta</button>
+            <button class="nav-btn" data-target="sec-leaderboard">Leaderboard</button>
+            <button class="nav-btn" data-target="sec-album">Album</button>
+        </nav>
+
+        <!-- Navigation (Urus Setia) -->
+        <nav id="nav-urus-setia" class="hidden">
+            <button class="nav-btn active" data-target="sec-dashboard-urus-setia">Dashboard Urus Setia</button>
+            <button class="nav-btn" data-target="sec-senarai-acara">Senarai Acara</button>
+            <button class="nav-btn" data-target="sec-tetapan-lorong">Tetapan Lorong</button>
+            <button class="nav-btn" data-target="sec-tetapan-giliran-padang">Tetapan Giliran Padang</button>
+            <button class="nav-btn" data-target="sec-tetapan-tarik-tali">Tetapan Tarik Tali</button>
+            <button class="nav-btn" data-target="sec-cetak-senarai">Cetak Senarai Peserta</button>
+            <button class="nav-btn" data-target="sec-leaderboard">Leaderboard</button>
+            <button class="nav-btn" data-target="sec-album">Album</button>
+        </nav>
+
+        <!-- Navigation (Pengurus Pasukan) -->
+        <nav id="nav-ketua-rumah" class="hidden">
+            <button class="nav-btn active" data-target="sec-dashboard-ketua-rumah" id="nav-btn-dashboard-pengurus">Dashboard</button>
+            <button class="nav-btn" data-target="sec-senarai-acara">Pendaftaran Acara</button>
+            <button class="nav-btn" data-target="sec-senarai-peserta">Senarai Peserta</button>
+        </nav>
+
+        <!-- Navigation (Hakim) -->
+        <nav id="nav-hakim" class="hidden">
+            <button class="nav-btn active" data-target="sec-dashboard-hakim">Dashboard Hakim</button>
+            <button class="nav-btn" data-target="sec-leaderboard">Leaderboard</button>
+        </nav>
+
+        <!-- Navigation (Hakim Sukantara) -->
+        <nav id="nav-hakim-sukantara" class="hidden">
+            <button class="nav-btn active" data-target="sec-dashboard-sukantara">Dashboard Sukantara</button>
+            <button class="nav-btn" data-target="sec-leaderboard">Leaderboard</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <!-- Public: Home -->
+            <section id="sec-home" class="active">
+                <div class="text-center mb-4">
+                    <h2>Selamat Datang ke Sistem Kejohanan</h2>
+                    <p class="text-muted">Pilih menu di bawah untuk meneruskan</p>
+                </div>
+                <div class="card-grid">
+                    <div class="action-card" onclick="showSection('sec-keputusan-public'); loadKeputusanPublicInit();">
+                        <h3>Lihat Keputusan</h3>
+                        <p>Keputusan rasmi acara</p>
+                    </div>
+                    <div class="action-card" onclick="showSection('sec-leaderboard'); loadLeaderboard();">
+                        <h3>Leaderboard Rumah Sukan</h3>
+                        <p>Kedudukan rumah sukan</p>
+                    </div>
+                    <div class="action-card" onclick="showSection('sec-album'); loadAlbum();">
+                        <h3>Album</h3>
+                        <p>Galeri gambar kejohanan</p>
+                    </div>
+                    <div class="action-card login-card-link" onclick="openLogin('hakim')">
+                        <h3>Login Hakim</h3>
+                        <p>Untuk pengisian markah</p>
+                    </div>
+                    <div class="action-card login-card-link" onclick="openLogin('ketua_rumah')">
+                        <h3>Login Ketua Rumah</h3>
+                        <p>Untuk pendaftaran peserta</p>
+                    </div>
+                    <div class="action-card login-card-link" onclick="openLogin('guru_pra')">
+                        <h3>Login Guru Pra</h3>
+                        <p>Pengurusan Pra Sekolah</p>
+                    </div>
+                    <div class="action-card login-card-link" onclick="openLogin('guru_pk')">
+                        <h3>Login Guru PK</h3>
+                        <p>Pengurusan Pendidikan Khas</p>
+                    </div>
+                    <div class="action-card login-card-link" onclick="openLogin('urus_setia')">
+                        <h3>Login Urus Setia</h3>
+                        <p>Untuk pengurusan kejohanan</p>
+                    </div>
+                    <div class="action-card login-card-link" onclick="openLogin('media')">
+                        <h3>Login Unit Media</h3>
+                        <p>Untuk muat naik album</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Login Section -->
+            <section id="sec-login" class="hidden">
+                <div class="login-card">
+                    <h2 id="login-title">Log Masuk</h2>
+                    <form id="form-login">
+                        <input type="hidden" id="login-role-target">
+                        <div class="form-group">
+                            <label>ID Pengguna</label>
+                            <input type="text" id="login-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Kata Laluan</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-full">Log Masuk</button>
+                        <button type="button" class="btn btn-secondary w-full mt-2" onclick="goHome()">Batal</button>
+                    </form>
+                    <div id="login-error" class="error-msg hidden"></div>
+                </div>
+            </section>
+
+            <!-- Public: Keputusan -->
+            <section id="sec-keputusan-public" class="hidden">
+                <h2>Keputusan Rasmi Acara</h2>
+                <div class="card mb-4">
+                    <div class="form-group">
+                        <label>Pilih Acara</label>
+                        <select id="kp-acara-select">
+                            <option value="">Pilih Acara...</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="kp-results-container" class="hidden card">
+                    <h3 id="kp-event-title" class="mb-4"></h3>
+                    <div class="table-responsive">
+                        <table id="table-keputusan-public">
+                            <thead>
+                                <tr>
+                                    <th>Kedudukan</th>
+                                    <th>Nama Peserta</th>
+                                    <th>Rumah Sukan</th>
+                                    <th>Masa/Ukuran</th>
+                                    <th>Catatan</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Public: Senarai Acara & Peserta -->
+            <section id="sec-senarai-acara-public" class="hidden">
+                <h2>Senarai Acara & Peserta</h2>
+                <div class="card mb-4">
+                    <div class="form-group">
+                        <label>Pilih Acara</label>
+                        <select id="sap-acara-select">
+                            <option value="">Pilih Acara...</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="sap-participants-container" class="hidden card">
+                    <div id="sap-event-info" class="mb-4">
+                        <h3 id="sap-event-name"></h3>
+                        <p id="sap-event-meta" class="text-muted"></p>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="table-sap-peserta">
+                            <thead id="sap-table-head">
+                                <tr>
+                                    <th>No Peserta</th>
+                                    <th>Nama Peserta</th>
+                                    <th>Rumah Sukan</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="sap-no-event-msg" class="card text-center">
+                    <p>Sila pilih acara untuk melihat senarai peserta.</p>
+                </div>
+            </section>
+
+            <!-- Dashboard Urus Setia -->
+            <section id="sec-dashboard-urus-setia" class="hidden">
+                <h2>Dashboard Urus Setia</h2>
+                
+                <!-- Section CADANGAN ANUGERAH OLAHRAGA -->
+                <div class="card mb-4" id="section-anugerah-olahraga">
+                  <h3>CALON - CALON ANUGERAH</h3>
+                  <div id="container-anugerah-cards" class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
+                    <!-- Cards will be populated here -->
+                  </div>
+                </div>
+
+                <div class="card">
+                    <p>Selamat datang, Urus Setia. Sila gunakan menu di atas untuk menguruskan acara, tetapan lorong, dan melihat laporan.</p>
+                </div>
+            </section>
+
+            <!-- Urus Setia: Senarai Acara -->
+            <section id="sec-senarai-acara" class="hidden">
+                <div class="flex-between mb-4">
+                    <h2>Senarai Acara</h2>
+                    <div class="filters flex gap-2">
+                        <select id="filter-jenis" class="form-control-sm">
+                            <option value="">Semua Jenis</option>
+                            <option value="balapan">Balapan</option>
+                            <option value="padang">Padang</option>
+                        </select>
+                        <select id="filter-kategori" class="form-control-sm">
+                            <option value="">Semua Kategori</option>
+                        </select>
+                        <select id="filter-jantina" class="form-control-sm">
+                            <option value="">Semua Jantina</option>
+                            <option value="Lelaki">Lelaki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-responsive card">
+                    <table id="table-acara">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nama Acara</th>
+                                <th>Jenis</th>
+                                <th>Kategori</th>
+                                <th>Jantina</th>
+                                <th>Pusingan</th>
+                                <th>Status</th>
+                                <th class="action-col">Tindakan</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Urus Setia: Tetapan Lorong -->
+            <section id="sec-tetapan-lorong" class="hidden">
+                <h2>Tetapan Lorong</h2>
+                <div class="card mb-4">
+                    <div class="form-group">
+                        <label>Pilih Acara Larian</label>
+                        <select id="tl-acara-select">
+                            <option value="">Pilih Acara...</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden" id="tl-pusingan-group">
+                        <label>Pusingan / Heat</label>
+                        <select id="tl-pusingan-select">
+                            <option value="1">Heat 1 / Akhir</option>
+                            <option value="SA1">Separuh Akhir 1</option>
+                            <option value="SA2">Separuh Akhir 2</option>
+                            <option value="AKHIR">Akhir (Tarik Tali)</option>
+                            <option value="34">Tempat Ke-3/4 (Tarik Tali)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="tl-msg-khas" class="card mb-4 hidden">
+                    <p class="text-center font-bold text-blue-600">Acara kategori Pra / Pendidikan Khas tidak memerlukan tetapan lorong.</p>
+                </div>
+
+                <div id="tl-participants-container" class="hidden card">
+                    <div class="actions-row mb-4">
+                        <button id="btn-tl-simpan" class="btn btn-primary">Simpan Template Lorong</button>
+                        <button id="btn-tl-tambah-slot" class="btn btn-secondary">Tambah Slot</button>
+                        <button id="btn-tl-jana-final-200m" class="btn btn-secondary hidden">Jana Final Otomatik (200m)</button>
+                        <button id="btn-tl-jana-tarik-tali" class="btn btn-secondary hidden">Jana Final/Tempat Ke-3 (Tarik Tali)</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="table-tetapan-lorong">
+                            <thead>
+                                <tr>
+                                    <th>Lorong</th>
+                                    <th>Rumah Sukan</th>
+                                    <th>Pusingan</th>
+                                    <th>Heat</th>
+                                    <th>Status Slot</th>
+                                    <th>Nama Peserta</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Urus Setia: Tetapan Giliran Padang -->
+            <section id="sec-tetapan-giliran-padang" class="hidden">
+                <h2>Tetapan Giliran Padang</h2>
+                <div class="card mb-4">
+                    <div class="form-group">
+                        <label>Pilih Acara Padang</label>
+                        <select id="tgp-acara-select">
+                            <option value="">Pilih Acara...</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="tgp-msg-khas" class="card mb-4 hidden">
+                    <p class="text-center font-bold text-blue-600">Acara kategori Pra / Pendidikan Khas tidak memerlukan tetapan giliran.</p>
+                </div>
+
+                <div id="tgp-participants-container" class="hidden card">
+                    <div class="actions-row mb-4">
+                        <button id="btn-tgp-simpan" class="btn btn-primary">Simpan Template Giliran</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="table-tetapan-giliran">
+                            <thead>
+                                <tr>
+                                    <th>Giliran</th>
+                                    <th>Rumah Sukan</th>
+                                    <th>Status Slot</th>
+                                    <th>Nama Peserta</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-tetapan-giliran"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Urus Setia: Cetak Senarai Peserta -->
+            <section id="sec-cetak-senarai" class="hidden">
+                <div class="flex-between mb-4">
+                    <h2>Cetak Senarai Peserta</h2>
+                    <div class="flex gap-2 items-center">
+                        <select id="cetak-senarai-acara-select" class="form-control" style="min-width: 250px;">
+                            <option value="">Pilih Acara...</option>
+                        </select>
+                        <button id="btn-download-pdf-senarai" class="btn btn-primary">Download PDF</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div id="cetak-senarai-content" class="bg-white p-4 rounded" style="min-height: 400px;">
+                        <p class="text-center text-muted">Sila pilih acara untuk dipaparkan.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Urus Setia: Tetapan Tarik Tali -->
+            <section id="sec-tetapan-tarik-tali" class="hidden">
+                <h2>Tetapan Tarik Tali (A120TTL)</h2>
+                <div class="card mb-4">
+                    <p class="text-muted mb-4">Sila tetapkan perlawanan Separuh Akhir untuk acara Tarik Tali (L) Terbuka.</p>
+                    <form id="form-tetapan-tarik-tali">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="font-bold">Separuh Akhir 1</label>
+                                <div class="flex gap-2 items-center">
+                                    <select id="tt-sa1-r1" required class="flex-1">
+                                        <option value="">Pilih Rumah...</option>
+                                    </select>
+                                    <span>VS</span>
+                                    <select id="tt-sa1-r2" required class="flex-1">
+                                        <option value="">Pilih Rumah...</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="font-bold">Separuh Akhir 2</label>
+                                <div class="flex gap-2 items-center">
+                                    <select id="tt-sa2-r1" required class="flex-1">
+                                        <option value="">Pilih Rumah...</option>
+                                    </select>
+                                    <span>VS</span>
+                                    <select id="tt-sa2-r2" required class="flex-1">
+                                        <option value="">Pilih Rumah...</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary">Simpan Tetapan Tarik Tali</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Dashboard Pengurus Pasukan -->
+            <section id="sec-dashboard-ketua-rumah" class="hidden">
+                <h2 id="dash-pengurus-title">Dashboard Ketua Rumah</h2>
+                <div class="card">
+                    <p>Selamat datang, <span id="dash-pengurus-role">Ketua Rumah</span> <strong id="kr-rumah-name" class="badge"></strong>. Anda boleh mendaftar dan melihat senarai peserta bagi pasukan anda.</p>
+                </div>
+            </section>
+
+            <!-- Ketua Rumah: Daftar Peserta -->
+            <section id="sec-daftar-peserta" class="hidden">
+                <div class="flex-between mb-4">
+                    <h2 id="dp-title">Daftar Peserta</h2>
+                    <button id="btn-dp-kembali" class="btn btn-secondary">Kembali ke Senarai Acara</button>
+                </div>
+                
+                <div id="dp-event-info" class="card mb-4 hidden">
+                    <h3>Mendaftar untuk Acara: <span id="dp-event-name" class="text-primary"></span></h3>
+                    <p>Jenis Acara: <strong id="dp-event-type" class="uppercase"></strong> | Kategori: <span id="dp-event-cat"></span> | Jantina: <span id="dp-event-gender"></span></p>
+                </div>
+
+                <div id="dp-tarik-tali-msg" class="card mb-4 hidden text-center bg-yellow-50 border border-yellow-200">
+                    <p class="text-yellow-800 font-bold">Acara Tarik Tali ditetapkan oleh urusetia. Ketua rumah tidak perlu mendaftar peserta.</p>
+                </div>
+
+                <form id="form-daftar-peserta" class="card">
+                    <input type="hidden" id="dp-acara-id">
+                    <div class="form-grid">
+                        <div class="form-group" id="fg-dp-nama">
+                            <label>Nama Peserta</label>
+                            <select id="dp-nama" required>
+                                <option value="">Pilih Nama...</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="fg-dp-no">
+                            <label>No Peserta</label>
+                            <input type="text" id="dp-no" required placeholder="Contoh: M001">
+                        </div>
+                        <div class="form-group" id="fg-dp-jantina">
+                            <label>Jantina</label>
+                            <select id="dp-jantina" required>
+                                <option value="">Pilih...</option>
+                                <option value="Lelaki">Lelaki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="fg-dp-tahun">
+                            <label>Tahun / Umur</label>
+                            <input type="text" id="dp-tahun" required placeholder="Contoh: Tahun 6, Pra 5, PK">
+                        </div>
+                        <div class="form-group" id="fg-dp-kelas">
+                            <label>Kelas</label>
+                            <input type="text" id="dp-kelas" required placeholder="Contoh: 6 Amanah">
+                        </div>
+                        <div class="form-group">
+                            <label>Kategori (L8/L10/L12/P8/P10/P12)</label>
+                            <select id="dp-kategori" required>
+                                <option value="">Pilih...</option>
+                                <option value="L8">L8</option>
+                                <option value="L10">L10</option>
+                                <option value="L12">L12</option>
+                                <option value="P8">P8</option>
+                                <option value="P10">P10</option>
+                                <option value="P12">P12</option>
+                            </select>
+                        </div>
+                        <!-- Rumah sukan is hidden and auto-filled from user data -->
+                        <input type="hidden" id="dp-rumah">
+                    </div>
+                    
+                    <div id="dp-relay-fields" class="hidden mt-4 border-t pt-4">
+                        <h3 class="font-bold mb-4 text-lg">Pendaftaran Peserta Lari Berganti-ganti</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="card bg-gray-50 p-3">
+                                <h4 class="font-bold mb-2">Pelari Pertama</h4>
+                                <div class="form-group">
+                                    <label>Nama</label>
+                                    <select id="dp-nama-1" class="relay-nama form-control"></select>
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label>No Peserta</label>
+                                    <input type="text" id="dp-no-1" class="relay-no form-control" placeholder="Contoh: M001">
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label>Tahun / Umur</label>
+                                    <input type="text" id="dp-tahun-1" class="relay-tahun form-control" readonly>
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label>Kelas</label>
+                                    <input type="text" id="dp-kelas-1" class="relay-kelas form-control" readonly>
+                                </div>
+                            </div>
+                            <div class="card bg-gray-50 p-3">
+                                <h4 class="font-bold mb-2">Pelari Kedua</h4>
+                                <div class="form-group">
+                                    <label>Nama</label>
+                                    <select id="dp-nama-2" class="relay-nama form-control"></select>
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label>No Peserta</label>
+                                    <input type="text" id="dp-no-2" class="relay-no form-control" placeholder="Contoh: M002">
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label>Tahun / Umur</label>
+                                    <input type="text" id="dp-tahun-2" class="relay-tahun form-control" readonly>
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label>Kelas</label>
+                                    <input type="text" id="dp-kelas-2" class="relay-kelas form-control" readonly>
+                                </div>
+                            </div>
+                            <div class="card bg-gray-50 p-3">
+                                <h4 class="font-bold mb-2">Pelari Ketiga</h4>
+                                <div class="form-group">
+                                    <label>Nama</label>
+                                    <select id="dp-nama-3" class="relay-nama form-control"></select>
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label>No Peserta</label>
+                                    <input type="text" id="dp-no-3" class="relay-no form-control" placeholder="Contoh: M003">
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label>Tahun / Umur</label>
+                                    <input type="text" id="dp-tahun-3" class="relay-tahun form-control" readonly>
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label>Kelas</label>
+                                    <input type="text" id="dp-kelas-3" class="relay-kelas form-control" readonly>
+                                </div>
+                            </div>
+                            <div class="card bg-gray-50 p-3">
+                                <h4 class="font-bold mb-2">Pelari Keempat</h4>
+                                <div class="form-group">
+                                    <label>Nama</label>
+                                    <select id="dp-nama-4" class="relay-nama form-control"></select>
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label>No Peserta</label>
+                                    <input type="text" id="dp-no-4" class="relay-no form-control" placeholder="Contoh: M004">
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label>Tahun / Umur</label>
+                                    <input type="text" id="dp-tahun-4" class="relay-tahun form-control" readonly>
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label>Kelas</label>
+                                    <input type="text" id="dp-kelas-4" class="relay-kelas form-control" readonly>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-4 w-full">Simpan & Daftar ke Acara</button>
+                </form>
+            </section>
+
+            <!-- Ketua Rumah: Senarai Peserta -->
+            <section id="sec-senarai-peserta" class="hidden">
+                <div class="flex-between mb-4">
+                    <h2>Senarai Peserta <span id="sp-rumah-name"></span></h2>
+                    <button id="btn-download-pdf" class="btn btn-primary" onclick="downloadSenaraiPesertaPDF()">Download PDF</button>
+                </div>
+                <div class="table-responsive card">
+                    <table id="table-senarai-peserta">
+                        <thead>
+                            <tr>
+                                <th>Bil</th>
+                                <th>Acara Disertai</th>
+                                <th>Nama Peserta</th>
+                                <th>No Peserta</th>
+                                <th>Tahun</th>
+                                <th>Kelas</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Hakim: Dashboard -->
+            <section id="sec-dashboard-hakim" class="hidden">
+                <h2>Pilih Acara Untuk Diadili</h2>
+                <div id="hakim-acara-grid" class="card-grid">
+                    <!-- Cards populated by JS -->
+                </div>
+            </section>
+
+            <!-- Hakim Sukantara: Dashboard -->
+            <section id="sec-dashboard-sukantara" class="hidden">
+                <h2>PANEL HAKIM SUKANTARA</h2>
+                
+                <div class="card mb-4">
+                    <h3>Tetapan Kategori</h3>
+                    <div class="form-group">
+                        <label>Pilih Kategori Sukantara:</label>
+                        <select id="sukantara-kategori-select" class="form-control mb-2">
+                            <option value="">Pilih Kategori...</option>
+                            <option value="80m_lp8">80m LP8</option>
+                            <option value="100m_lp10">100m LP10</option>
+                            <option value="100m_lp12">100m LP12</option>
+                            <option value="lompat_jauh_lp8">Lompat Jauh LP8</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="sukantara-tetapan-container" class="hidden">
+                        <label>Bilangan Peserta Berdaftar (Untuk Semua Rumah):</label>
+                        <input type="number" id="sukantara-bil-berdaftar" class="form-control mb-2" min="0" placeholder="Contoh: 20">
+                        <button id="btn-sukantara-simpan-tetapan" class="btn btn-primary">Simpan Tetapan</button>
+                    </div>
+                </div>
+
+                <div id="sukantara-keputusan-container" class="hidden">
+                    <h3>Isi Keputusan Sukantara</h3>
+                    <div id="sukantara-rumah-grid" class="card-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hakim: Isi Keputusan -->
+            <section id="sec-isi-keputusan" class="hidden">
+                <div class="flex-between mb-4">
+                    <h2 id="ik-title">Isi Keputusan</h2>
+                    <div class="flex gap-2">
+                        <button id="btn-ik-tambah-percubaan" class="btn btn-secondary hidden">Tambah Percubaan</button>
+                        <button id="btn-ik-kembali" class="btn btn-secondary">Kembali</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div id="ik-event-meta" class="mb-4 flex-between">
+                        <div>
+                            <span id="ik-type-badge" class="badge"></span>
+                            <span id="ik-cat-badge" class="badge"></span>
+                        </div>
+                        <div id="ik-heat-filter-container" class="hidden flex items-center gap-2">
+                            <label for="ik-heat-filter" class="text-sm font-medium">Pilih Heat:</label>
+                            <select id="ik-heat-filter" class="form-control inline-block w-auto text-sm">
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Normal Table -->
+                    <div class="table-responsive" id="ik-normal-container">
+                        <table id="table-isi-keputusan">
+                            <thead>
+                                <tr id="ik-table-head">
+                                    <!-- Dynamic headers -->
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Tarik Tali Custom UI -->
+                    <div id="ik-tarik-tali-container" class="hidden">
+                        <div id="ik-tt-matches" class="flex flex-col gap-4">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div id="ik-actions" class="flex gap-2 mt-4">
+                        <button id="btn-ik-hantar" class="btn btn-primary">Hantar Keputusan</button>
+                        <button id="btn-ik-simpan-sementara" class="btn btn-secondary hidden">Simpan Sementara</button>
+                        <button id="btn-ik-hantar-final" class="btn btn-danger hidden">Hantar Final</button>
+                    </div>
+                    
+                    <!-- Debug Box -->
+                    <div id="ik-debug-box" class="mt-4 p-4 bg-gray-100 border border-gray-300 rounded hidden">
+                        <h4 class="font-bold">DEBUG SUBMIT:</h4>
+                        <pre id="ik-debug-payload" class="text-xs overflow-auto"></pre>
+                        <pre id="ik-debug-response" class="text-xs overflow-auto"></pre>
+                        <p id="ik-debug-status" class="font-bold"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leaderboard -->
+            <section id="sec-leaderboard" class="hidden">
+                <h2>Leaderboard Rumah Sukan</h2>
+                
+                <div id="leaderboard-cards" class="card-grid mb-4">
+                    <!-- Cards populated by JS -->
+                </div>
+                <div class="card table-responsive">
+                    <table id="table-leaderboard">
+                        <thead>
+                            <tr>
+                                <th>Kedudukan</th>
+                                <th>Rumah Sukan</th>
+                                <th>Emas</th>
+                                <th>Perak</th>
+                                <th>Gangsa</th>
+                                <th>Sukantara</th>
+                                <th>Jumlah Markah</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Album -->
+            <section id="sec-album" class="hidden">
+                <h2>Album Kejohanan</h2>
+                <div id="album-grid" class="card-grid">
+                    <!-- Cards populated by JS -->
+                </div>
+            </section>
+
+            <!-- Dashboard Unit Media -->
+            <section id="sec-dashboard-media" class="hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2>Dashboard Unit Media</h2>
+                    <button class="btn btn-danger" onclick="document.getElementById('btn-logout').click()">Log Keluar</button>
+                </div>
+                
+                <div class="card mb-6">
+                    <h3>Tambah Album Baru</h3>
+                    <form id="form-tambah-album" class="mt-4">
+                        <div class="form-group">
+                            <label>Tajuk Album</label>
+                            <input type="text" id="album-tajuk" required placeholder="Contoh: Hari Pertama - Acara Padang">
+                        </div>
+                        <div class="form-group">
+                            <label>Pautan Folder (Google Drive / Photos)</label>
+                            <input type="url" id="album-pautan" required placeholder="https://drive.google.com/...">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Simpan Album</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>Senarai Album</h3>
+                    <div class="table-responsive mt-4">
+                        <table class="table" id="table-media-album">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Tajuk</th>
+                                    <th>Pautan</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Global Footer -->
+        <footer id="global-footer">
+            <p>HAK MILIK UNIT KOKURIKULUM SEK KEB SUNGAI ABONG</p>
+            <p>MODERATOR: ACAP GARANG</p>
+        </footer>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="hidden">
+            <div class="spinner"></div>
+            <p>Sila tunggu...</p>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="hidden"></div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="/script.js"></script>
+</body>
+</html>
