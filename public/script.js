@@ -2318,14 +2318,16 @@ function openDaftarPesertaAcara(acara) {
             sheetNames = [`${pasukanName} ${acara.kategori}`];
         }
     } else if (currentUser.role === 'guru_pra') {
-        if (id.includes('A103MX')) {
-            sheetNames = ['PRA L5', 'PRA L6', 'PRA P5', 'PRA P6'];
-        } else if (id.includes('A102')) {
-            const jHuruf = (acara.jantina || '').toLowerCase() === 'lelaki' ? 'L6' : 'P6';
-            sheetNames = [`PRA ${jHuruf}`];
-        } else {
-            sheetNames = [acara.kategori.toUpperCase().includes('PRA') ? acara.kategori : `PRA ${acara.kategori}`];
-        }
+    if (id.includes('A103MX')) {
+        sheetNames = ['PRA L5', 'PRA L6', 'PRA P5', 'PRA P6'];
+    } else if (id.includes('A102')) {
+        const jHuruf = (acara.jantina || '').toLowerCase() === 'lelaki' ? 'L6' : 'P6';
+        sheetNames = [`PRA ${jHuruf}`];
+    } else if (id.includes('A101P5')) {
+        sheetNames = ['PRA P5', 'PRA P6'];
+    } else {
+        sheetNames = [acara.kategori.toUpperCase().includes('PRA') ? acara.kategori : `PRA ${acara.kategori}`];
+    }
     } else if (currentUser.role === 'guru_pk') {
         if (id.includes('A106AUTPK')) {
             sheetNames = ['PK L', 'PK P'];
